@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Attribution — Reporting verbs, Year 12</title>
+<style>
+:root{
+  --paper:#EFEDE6; --sheet:#F8F6F0; --ink:#161616; --red:#C8102E; --on-red:#fff; --hl:#FFE94D; --on-hl:#161616; --mute:#58574f;
+  --bg-ass:#161616; --fg-ass:#F8F6F0; --bg-dis:#C8102E; --fg-dis:#fff;
+  --hatch:repeating-linear-gradient(45deg,transparent 0 5px,rgba(22,22,22,.26) 5px 6px);
+  --serif-d:"Bodoni 72","Didot","Playfair Display",Georgia,serif;
+  --serif:"Iowan Old Style","Charter",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --hand:"Bradley Hand","Segoe Print","Marker Felt","Comic Sans MS",cursive;
+}
+body.dark{--paper:#121210;--sheet:#1B1B18;--ink:#ECE9DF;--red:#FF5A4B;--on-red:#121210;--mute:#A9A69C;
+  --bg-ass:#ECE9DF;--fg-ass:#121210;--bg-dis:#FF5A4B;--fg-dis:#121210;
+  --hatch:repeating-linear-gradient(45deg,transparent 0 5px,rgba(236,233,223,.32) 5px 6px)}
+body.hc{--paper:#fff;--sheet:#fff;--ink:#000;--red:#A00000;--mute:#000;--bg-ass:#000;--fg-ass:#fff;--bg-dis:#555;--fg-dis:#fff;
+  --hatch:repeating-linear-gradient(45deg,transparent 0 4px,#000 4px 5px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:18px/1.55 var(--serif);overflow-x:hidden;
+  background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.dark{background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.hc{background:#fff}
+h1,h2,h3{font-family:var(--serif-d);font-weight:900;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cap{font:700 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.sc{font-variant:all-small-caps;letter-spacing:.08em}
+mark{background:var(--hl);color:var(--on-hl);padding:0 .1em}
+.pen{text-decoration:underline wavy var(--red);text-decoration-thickness:2.5px;text-underline-offset:5px}
+.note{font:23px/1.2 var(--hand);color:var(--red)}
+
+/* run-sheet bar */
+.bar{position:sticky;top:0;z-index:70;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 16px;background:var(--paper);border-bottom:3px double var(--ink)}
+.pills{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills a{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:11px 10px;border-bottom:3px solid transparent}
+.pills a.on{border-bottom-color:var(--red);color:var(--red)}
+.tools{display:flex;gap:6px;align-items:center;flex:none}
+.btn{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);padding:11px 14px;transition:background .1s}
+.btn:active{background:var(--hl);color:var(--on-hl)}
+.btn.go{background:var(--ink);color:var(--paper)}
+#clock{font:700 15px var(--mono);min-width:56px;text-align:center}
+#clock.late{background:var(--red);color:var(--on-red);padding:4px 6px}
+@media(max-width:980px){.bar{flex-wrap:wrap;row-gap:0;padding:4px 14px}.pills{order:2;width:100%}.tools{width:100%;justify-content:flex-end}.btn{padding:9px 12px}.pills a{padding:9px 10px}}
+@media(max-width:980px){html{scroll-padding-top:104px}}
+
+.page{max-width:1100px;margin:0 auto;padding:0 22px 80px}
+
+/* nameplate */
+.ears{display:grid;grid-template-columns:170px 1fr 170px;gap:18px;align-items:center;margin-top:12px;padding-bottom:6px}
+.ear{border:1px solid var(--ink);padding:8px 10px;font-size:14px;line-height:1.3;text-align:center}
+.ear p{margin:3px 0 0;font-style:italic}
+.np{font:900 clamp(44px,8.6vw,100px)/.95 var(--serif-d);text-align:center;letter-spacing:-.02em}
+.np i{font-weight:400;font-size:.46em;margin-right:.12em;letter-spacing:0}
+.dateline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:5px 0}
+@media(max-width:980px){.ears{grid-template-columns:1fr}.ear{display:none}}
+.banner{font:900 clamp(38px,8vw,92px)/.96 var(--serif-d);text-align:center;letter-spacing:-.025em;margin:14px 0 6px;text-wrap:balance}
+.banner em{color:var(--red)}
+.deck{font:italic 400 clamp(19px,2.3vw,24px)/1.35 var(--serif);max-width:62ch;margin:0 0 10px}
+.banner+.deck{text-align:center;margin:0 auto 10px}
+.byline{text-align:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 0;margin-bottom:18px}
+
+/* front page layout */
+.front{display:grid;grid-template-columns:1fr 300px;gap:0}
+.front>.lead{padding-right:28px;border-right:1px solid var(--ink)}
+.front>.side{padding-left:28px}
+@media(max-width:640px){.front{grid-template-columns:1fr}.front>.lead{padding-right:0;border-right:none}.front>.side{padding-left:0;margin-top:16px;border-top:3px double var(--ink);padding-top:14px}}
+.front{grid-template-columns:1fr 230px}
+.lead p{margin:0 0 .9em;text-align:justify;hyphens:auto}
+.dropcap::first-letter{font:900 4.4em/.78 var(--serif-d);float:left;margin:.07em .09em 0 0;color:var(--red)}
+.fig{font:900 230px/.74 var(--serif-d);text-align:center;height:132px;overflow:hidden;color:transparent;
+  background:radial-gradient(circle,var(--ink) 40%,transparent 44%) 0 0/9px 9px;-webkit-background-clip:text;background-clip:text}
+.figcap{font:italic 14px/1.35 var(--serif);border-top:1px solid var(--ink);padding-top:5px;margin:6px 0 22px}
+.box{border:1px solid var(--ink);padding:12px 14px;margin-bottom:20px}
+.box h3{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:3px double var(--ink);padding-bottom:5px;margin-bottom:8px}
+.inside-h{border-top:3px double var(--ink);padding-top:6px;margin-top:6px;color:var(--red)}
+.teasers{columns:2;column-gap:28px;column-rule:1px solid var(--ink);margin-top:8px}
+.teasers a{display:block;break-inside:avoid;text-decoration:none;padding:10px 0 12px;border-bottom:1px solid var(--ink)}
+.teasers a:last-child{border-bottom:none}
+.teasers a b{display:block;font:900 20px/1.15 var(--serif-d);margin:2px 0 2px}
+.teasers a>span:last-child{font-style:italic;font-size:16px;color:var(--mute)}
+.teasers a:hover b{color:var(--red)}
+@media(max-width:600px){.teasers{columns:1}}
+.ad{border:3px double var(--ink);padding:10px 12px;text-align:center}
+.ad b{font:900 20px/1.1 var(--serif-d);display:block;margin-bottom:4px}
+
+/* section pages */
+.spread{position:relative;margin-top:44px}
+#s1{margin-top:26px}
+.running{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0}
+.running b{font-weight:900;font-size:15px}
+.kicker{font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:22px 0 6px}
+.spread h2{font:900 clamp(38px,6.2vw,74px)/.98 var(--serif-d);letter-spacing:-.022em;margin:0 0 10px}
+.rule-dbl{border:none;border-top:3px double var(--ink);margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px}
+.two>*:first-child{padding-right:28px;border-right:1px solid var(--ink)}
+.two>*:last-child{padding-left:28px}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two>*:first-child{padding-right:0;border-right:none;padding-bottom:20px;border-bottom:1px solid var(--ink)}.two>*:last-child{padding-left:0;padding-top:20px}}
+.lederow{display:grid;grid-template-columns:1fr 230px;gap:28px;align-items:start;margin:6px 0 18px}
+@media(max-width:860px){.lederow{grid-template-columns:1fr}}
+.lederow .deck{margin:0}
+.notice{border:1.5px solid var(--ink);padding:9px 12px;font-size:15px;line-height:1.35}
+.notice b{display:block;font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+
+/* hook: three papers */
+.papers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:640px){.papers{grid-template-columns:1fr}}
+.paper{text-align:left;background:none;border:none;padding:16px 16px 18px 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;position:relative;transition:background .12s}
+.paper+.paper{border-left:1px solid var(--ink);padding-left:16px}
+@media(max-width:640px){.paper+.paper{border-left:none;border-top:1px solid var(--ink);padding-left:0}}
+.paper .pn{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:3px double var(--ink);padding-bottom:4px;display:block;width:100%;margin-bottom:12px}
+.paper .sent{display:block;font:400 clamp(21px,2.6vw,30px)/1.22 var(--serif)}
+.paper .vb{position:relative;display:inline-block;font-style:italic;font-weight:700;border-bottom:3px solid var(--red);padding:0 .04em}
+.paper .ring{position:absolute;left:-12px;top:-9px;width:calc(100% + 24px);height:calc(100% + 18px);overflow:visible;pointer-events:none;opacity:0;transition:opacity .2s}
+.paper .ring path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.paper .tap{display:block;margin-top:14px;font-style:italic;color:var(--mute);font-size:15px}
+.paper .why{display:none;margin-top:12px;font:23px/1.2 var(--hand);color:var(--red)}
+.paper[aria-expanded=true] .ring{opacity:1}
+.paper[aria-expanded=true] .why{display:block}
+.paper[aria-expanded=true] .tap{display:none}
+.paper[aria-expanded=true] .vb{background:var(--hl);color:var(--on-hl)}
+.pull{font:italic 400 clamp(25px,3.1vw,34px)/1.22 var(--serif);margin:0;padding:10px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.pull::before{content:"“";display:block;font:900 70px/.7 var(--serif-d);color:var(--red);height:34px}
+.brief ol{margin:6px 0 0;padding-left:1.3em;font-size:21px;line-height:1.5}
+
+/* sort */
+.steps{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.steps b{font:900 22px var(--serif-d);color:var(--red);margin-right:6px;letter-spacing:0}
+.pool{min-height:84px;border:1.5px dashed var(--ink);padding:14px;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{font:600 16px var(--mono);background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);padding:9px 13px;display:inline-flex;align-items:center;gap:8px;transition:transform .08s}
+.chip.sel{background:var(--hl);color:var(--on-hl);transform:translateY(-3px)}
+.chip.diff{outline:2.5px dashed var(--ink);outline-offset:3px}
+.chip.deb{outline:2.5px dotted var(--ink);outline-offset:3px}
+.chip .hint{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:var(--on-red);padding:2px 6px}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.zone{border-left:1px solid var(--ink)}
+.zone:first-child{border-left:none}
+@media(max-width:1000px){.zones{grid-template-columns:repeat(2,1fr)}.zone:nth-child(odd){border-left:none}.zone:nth-child(n+3){border-top:1px solid var(--ink)}}
+@media(max-width:560px){.zones{grid-template-columns:1fr}.zone{border-left:none}.zone:nth-child(n+2){border-top:1px solid var(--ink)}}
+.zone header{padding:10px 12px;border-bottom:1px solid var(--ink);min-height:96px}
+.zone h3{font:900 24px/1 var(--serif-d);margin-bottom:4px}
+.zone header .q{font:italic 15px/1.3 var(--serif)}
+.zone .drop{min-height:140px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.zone .drop:empty::before{content:"tap here to place";font:italic 15px var(--serif);color:var(--mute)}
+.z-neutral header{background:var(--sheet)}
+.z-assertive header{background:var(--bg-ass);color:var(--fg-ass)}
+.z-tentative header{background:var(--sheet) var(--hatch)}
+.z-distancing header{background:var(--bg-dis);color:var(--fg-dis)}
+.zone.armed{background:rgba(255,233,77,.22);box-shadow:inset 0 0 0 3px var(--hl)}
+.bar-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.result{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.debrief{display:none;margin-top:26px;border-top:3px double var(--ink);padding-top:12px}
+.debrief.show{display:block}
+.debrief h3{font:900 26px/1.1 var(--serif-d);margin:2px 0 8px}
+
+/* stylebook */
+.style{display:grid;grid-template-columns:1.25fr 1fr;gap:0;margin-top:22px}
+.style>.l{padding-right:28px;border-right:1px solid var(--ink)}
+.style>.r{padding-left:28px}
+@media(max-width:860px){.style{grid-template-columns:1fr}.style>.l{padding-right:0;border-right:none}.style>.r{padding-left:0;margin-top:20px;border-top:1px solid var(--ink);padding-top:16px}}
+.rn{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.big{font:900 clamp(40px,5.6vw,68px)/.95 var(--serif-d);letter-spacing:-.025em;margin:4px 0 12px}
+.stylebook h3{font:900 28px/1 var(--serif-d);margin:4px 0 6px}
+.ent{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--ink)}
+.ent:last-child{border-bottom:none;margin-bottom:0}
+.vb2{font:600 14px/1.8 var(--mono)}
+.eg{font-style:italic;border-left:3px solid var(--red);padding-left:12px;margin:10px 0;font-size:20px}
+.eg s{text-decoration-color:var(--red);text-decoration-thickness:2.5px}
+.never{margin-top:22px;border:1.5px solid var(--ink);border-top:4px solid var(--red);padding:10px 14px}
+.traps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.traps span{font:600 14px var(--mono);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px;background:var(--sheet);padding:4px 9px;border:1px solid var(--ink)}
+.quiz{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.quiz.two{grid-template-columns:repeat(2,1fr)}
+.qq{padding:16px 22px 18px 0}
+.qq+.qq{border-left:1px solid var(--ink);padding-left:22px}
+@media(max-width:860px){.quiz,.quiz.two{grid-template-columns:1fr}.qq{padding:16px 0}.qq+.qq{border-left:none;border-top:1px solid var(--ink);padding-left:0}}
+.qq .st{font-size:22px;line-height:1.3;margin:6px 0 12px}
+.blank{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--ink);background:var(--hl);color:var(--on-hl);text-align:center;font-family:var(--serif-d);font-weight:900;padding:0 .2em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:600 15px var(--mono);background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);padding:10px 13px;text-align:left}
+.opt.long{font:19px/1.35 var(--serif);flex:1 1 100%}
+.opt.right{background:var(--hl);color:var(--on-hl)}
+.opt.right::after{content:"Approved";display:inline-block;margin-left:10px;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);padding:1px 6px;transform:rotate(-5deg);background:var(--sheet)}
+.opt.long.right::after{display:table;margin:8px 0 0}
+.opt.wrong{color:var(--red);text-decoration:line-through;text-decoration-thickness:2.5px}
+.fb{min-height:1.4em;margin:12px 0 0;font-size:18px}
+details.extra{margin-top:24px}
+details.extra summary{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;list-style:none;padding:8px 0}
+details.extra summary::before{content:"+ "}
+details.extra[open] summary::before{content:"– "}
+
+/* write: copy desk */
+.desk{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);margin-top:18px}
+.desk>.story{padding:18px 24px 22px 0}
+.desk>.story:nth-child(2){padding:18px 0 22px 24px;border-left:1px solid var(--ink)}
+.desk>.story.full{grid-column:1/-1;border-top:1px solid var(--ink);padding:18px 0 22px}
+@media(max-width:860px){.desk{grid-template-columns:1fr}.desk>.story,.desk>.story:nth-child(2){padding:18px 0 22px;border-left:none}.desk>.story+.story{border-top:1px solid var(--ink)}}
+.brief-t{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.brief-t .t{font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.brief-t .b{font:italic 19px var(--serif)}
+.claim{font:italic 400 24px/1.3 var(--serif);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 4px;margin:10px 0 14px}
+textarea{width:100%;font:20px/28px var(--serif);color:var(--ink);min-height:112px;resize:vertical;border:1.5px solid var(--ink);padding:6px 12px 6px 54px;background-color:var(--sheet);
+  background-image:linear-gradient(90deg,transparent 40px,rgba(200,16,46,.6) 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 27px,rgba(80,100,160,.3) 27px 28px);background-attachment:local}
+body.dark textarea{background-image:linear-gradient(90deg,transparent 40px,rgba(255,90,75,.7) 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 27px,rgba(150,170,230,.28) 27px 28px)}
+.bank{margin:14px 0 10px}
+.bank .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--ink)}
+.bank .lab{flex:0 0 112px;font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.bank .chip{font-size:15px;padding:8px 11px}
+.chip.s-neutral{background:var(--sheet)}
+.chip.s-assertive{background:var(--bg-ass);color:var(--fg-ass)}
+.chip.s-tentative{background:var(--sheet) var(--hatch)}
+.chip.s-distancing{background:var(--bg-dis);color:var(--fg-dis)}
+.chip.s-concession{background:var(--hl);color:var(--on-hl)}
+.out{margin-top:12px;font:23px/1.25 var(--hand);color:var(--red);min-height:1.5em}
+.out b{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--hl);color:var(--on-hl);padding:1px 6px}
+
+/* corrections */
+.corr{border:1.5px solid var(--ink);margin-top:22px}
+.corr>h3{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:7px;border-bottom:3px double var(--ink)}
+.corr .cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.corr .c{padding:14px 18px}
+.corr .c+.c{border-left:1px solid var(--ink)}
+.corr .c h4{font:900 24px/1.05 var(--serif-d);margin:2px 0 6px}
+.corr .c p{margin:0;font-size:17px}
+@media(max-width:860px){.corr .cols{grid-template-columns:1fr}.corr .c+.c{border-left:none;border-top:1px solid var(--ink)}}
+.letters{margin-top:22px;border-top:3px solid var(--ink);padding-top:12px}
+.letters p{font-size:23px;margin:.2em 0 .6em}
+.teacher{display:none;border:2px dashed var(--ink);padding:16px 20px;margin-top:60px}
+body.t .teacher{display:block}
+.teacher h3{font:900 24px var(--serif-d);margin:14px 0 4px}
+.teacher ul{margin:.3em 0;padding-left:1.2em}
+.foot{margin-top:70px;border-top:3px double var(--ink);padding-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@supports (animation-timeline:view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{.bar{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Lesson run-sheet">
+  <div class="pills">
+    <a href="#s1" data-p="s1">Hook · 2′</a>
+    <a href="#s2" data-p="s2">Sort · 6′</a>
+    <a href="#s3" data-p="s3">Stylebook · 3′</a>
+    <a href="#s4" data-p="s4">Copy desk · 7′</a>
+    <a href="#s5" data-p="s5">Corrections · 2′</a>
+  </div>
+  <div class="tools">
+    <span id="clock" aria-live="off">20:00</span>
+    <button class="btn go" id="go" type="button">Start</button>
+    <button class="btn" id="reset" type="button" aria-label="Reset timer">↺</button>
+    <button class="btn" id="theme" type="button" aria-pressed="false" title="Switch between day and late edition">Late edition</button>
+    <button class="btn" id="hc" type="button" aria-pressed="false" title="Toggle high contrast">Contrast</button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- FRONT PAGE -->
+<header>
+  <div class="ears">
+    <div class="ear"><span class="cap">Forecast</span><p>Mostly present tense, with isolated past.</p></div>
+    <div class="np"><i>The</i> Attribution</div>
+    <div class="ear"><span class="cap">Late edition</span><p>Price: one sentence.</p></div>
+  </div>
+  <div class="dateline cap"><span>Vol. 12 · No. 1</span><span id="dl">Prague</span><span>Year 12 English</span></div>
+  <h1 class="banner">Said. <em>Claimed.</em> Admitted.</h1>
+  <p class="deck">Reporting verbs, and the quiet little word that tells your reader whose side you are on.</p>
+  <div class="byline cap">By the English Desk · Five stories · Twenty minutes</div>
+</header>
+
+<div class="front">
+  <div class="lead">
+    <p class="dropcap">By the end of this lesson you can <span class="pen">hear stance inside a verb</span>, keep <span class="pen">your tense under control</span>, and choose a verb <span class="pen">on purpose</span>. The facts of a story rarely change between newspapers; the verbs do.</p>
+    <p class="cap" style="text-align:left"><a href="#s1" style="color:var(--red);text-decoration:none;display:inline-block;padding:10px 0">Begin with The Hook, page 2 ↓</a> &nbsp;·&nbsp; <span style="color:var(--mute)">Five stories, 20 minutes. Tap, sort, write, argue with your partner.</span></p>
+  </div>
+  <aside class="side">
+    <div class="ad"><span class="cap">Classified</span><b>Wanted</b>A verb with more backbone than “says”. Apply within.</div>
+    <p class="figcap" style="border:none;margin:10px 0 0"><button id="stamp" type="button" style="background:none;border:none;padding:0;font:inherit;text-align:left;color:var(--red);text-decoration:underline dotted" aria-live="polite">This lesson <b id="sv">states</b> that it takes 20 minutes. (tap)</button></p>
+  </aside>
+</div>
+
+<!-- 01 HOOK -->
+<section class="spread" id="s1" data-phase>
+  <div class="running cap"><b>2</b><span>The Attribution · <span class="dlr"></span></span><span>The Hook</span></div>
+  <div class="kicker">Hook · about 2 minutes</div>
+  <h2 class="reveal">One sentence, three loyalties</h2>
+  <p class="deck reveal">The facts never change. Tap each paper’s version to mark it up, then say what the writer just did to the minister.</p>
+  <div class="papers">
+    <button class="paper reveal" aria-expanded="false"><span class="pn">Paper A</span><span class="sent">The minister <span class="vb">explained<svg class="ring" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36C10 12 62 4 102 6c42 2 58 14 52 34-6 22-52 28-94 24C28 60 16 50 14 36Z"/></svg></span> that the cuts were necessary.</span><span class="tap">Tap to mark up</span><span class="why">↳ You accept her reasoning <i>as</i> reasoning. The verb is a handshake.</span></button>
+    <button class="paper reveal" aria-expanded="false"><span class="pn">Paper B</span><span class="sent">The minister <span class="vb">admitted<svg class="ring" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36C10 12 62 4 102 6c42 2 58 14 52 34-6 22-52 28-94 24C28 60 16 50 14 36Z"/></svg></span> that the cuts were necessary.</span><span class="tap">Tap to mark up</span><span class="why">↳ Something uncomfortable was dragged out of her. The verb turns the cuts into a confession and the minister into someone cornered.</span></button>
+    <button class="paper reveal" aria-expanded="false"><span class="pn">Paper C</span><span class="sent">The minister <span class="vb">claimed<svg class="ring" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36C10 12 62 4 102 6c42 2 58 14 52 34-6 22-52 28-94 24C28 60 16 50 14 36Z"/></svg></span> that the cuts were necessary.</span><span class="tap">Tap to mark up</span><span class="why">↳ The writer is not convinced. One eyebrow, raised. Her credibility just took the hit.</span></button>
+  </div>
+  <div class="two">
+    <div class="brief reveal">
+      <div class="kicker" style="margin-top:0">Editor’s brief · pair talk · 90 seconds</div>
+      <ol><li>Which verb sides with the minister?</li><li>Which one quietly prosecutes her?</li><li>The facts are identical. <mark>So where did the opinion go?</mark></li></ol>
+    </div>
+    <div class="reveal">
+      <div class="kicker" style="margin-top:0">A bigger question</div>
+      <p class="pull">In history books, whose statements tend to get “explained”, and whose get “claimed”? Who held the pen?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SORT -->
+<section class="spread" id="s2" data-phase>
+  <div class="running cap"><b>3</b><span>The Attribution · <span class="dlr"></span></span><span>The Sort</span></div>
+  <div class="kicker">Sub-editors’ desk · about 6 minutes · pairs</div>
+  <h2 class="reveal">The stance spectrum</h2>
+  <div class="lederow">
+    <p class="deck reveal">Fifteen verbs, four stances. Decide what the <em>writer</em> signals about the source, not what the source meant. There is no single right answer: argue it out with your partner.</p>
+    <div class="notice reveal"><b>Reader notice</b>Tap a verb, then tap a stance. No dragging required.</div>
+  </div>
+  <div class="steps reveal"><span><b>1</b>Tap a verb</span><span><b>2</b>Tap a stance to place it</span><span><b>3</b>Tap a placed verb to move it</span></div>
+  <div class="pool" id="pool" aria-label="Verbs waiting to be sorted"></div>
+  <div class="zones" id="zones">
+    <div class="zone z-neutral" data-zone="neutral"><header><h3>Neutral</h3><div class="q">“I’m just passing it on.”</div></header><div class="drop" data-zone="neutral"></div></div>
+    <div class="zone z-assertive" data-zone="assertive"><header><h3>Assertive</h3><div class="q">“The source pushes hard, and I’m showing it.”</div></header><div class="drop" data-zone="assertive"></div></div>
+    <div class="zone z-tentative" data-zone="tentative"><header><h3>Tentative</h3><div class="q">“The source isn’t certain.”</div></header><div class="drop" data-zone="tentative"></div></div>
+    <div class="zone z-distancing" data-zone="distancing"><header><h3>Distancing</h3><div class="q">“I’m keeping my distance from this.”</div></header><div class="drop" data-zone="distancing"></div></div>
+  </div>
+  <div class="bar-row">
+    <button class="btn go" id="reveal" type="button">Show one possible sorting</button>
+    <button class="btn" id="shuffle" type="button">Start over</button>
+    <span class="result" id="result" aria-live="polite"></span>
+  </div>
+  <div class="debrief" id="debrief">
+    <div class="rn">Editor’s note</div>
+    <h3>Where you disagreed is the lesson</h3>
+    <p>Dashed outlines show verbs the suggested sorting puts elsewhere; dotted ones are the borderline cases. <b>claims</b> can be neutral in some journals. <b>maintains</b> can sound defensive. <b>reports</b> can quietly lend authority. Pick the verb your pair argued about longest and <span class="pen">defend your stance in one sentence</span>.</p>
+  </div>
+</section>
+
+<!-- 03 STYLEBOOK -->
+<section class="spread" id="s3" data-phase>
+  <div class="running cap"><b>4</b><span>The Attribution · <span class="dlr"></span></span><span>Stylebook</span></div>
+  <div class="kicker">House style · about 3 minutes · solo, then compare</div>
+  <h2 class="reveal">Right verb, wrong grammar?</h2>
+  <p class="deck reveal">A well-chosen verb in the wrong tense or structure still reads as a slip. Say it aloud before you print it.</p>
+  <div class="style stylebook">
+    <div class="l reveal">
+      <div class="rn">Rule 1 · Tense</div>
+      <div class="big">Present for the page.</div>
+      <p class="dropcap">What a text <i>says</i> stays in the present, and you stay there for the whole paragraph. A dated, finished act (a study, a speech) can take the past.</p>
+      <p class="eg">Okafor <mark>argues</mark> that the empire paid for itself, then <mark>claims</mark> it was benevolent.</p>
+      <p class="eg">In 2019, Hall <mark>found</mark> that sea levels were rising faster than predicted.</p>
+    </div>
+    <div class="r reveal">
+      <div class="ent"><div class="rn">Rule 2</div><h3>verb + that</h3><div class="vb2">argue · claim · suggest · state · insist · note</div><p class="eg">Achebe argues <mark>that</mark> Conrad treats Africa as a backdrop for a European story.</p></div>
+      <div class="ent"><div class="rn">Rule 3</div><h3>verb + noun</h3><div class="vb2">discuss · mention · describe · examine · address</div><p class="eg">The report discusses the role of the press. <s>discusses about</s></p></div>
+      <div class="ent"><div class="rn">Rule 4</div><h3>verb + person + …</h3><div class="vb2">inform / warn / remind + sb + <mark>that</mark><br>urge / encourage / advise + sb + <mark>to</mark></div><p class="eg">The UN urges states to cut emissions.</p></div>
+    </div>
+  </div>
+  <div class="never reveal"><div class="rn">Never print</div><div class="traps"><span>suggests us to</span><span>explained me</span><span>discuss about</span><span>mention about</span><span>says us that</span><span>according to Smith claims</span></div></div>
+  <div class="kicker" style="margin-top:30px">Proof check · pick the stronger version</div>
+  <div class="quiz" id="quiz"></div>
+  <details class="extra">
+    <summary>Extra drill · structures (optional)</summary>
+    <div class="quiz two" id="quiz2"></div>
+  </details>
+</section>
+
+<!-- 04 COPY DESK -->
+<section class="spread" id="s4" data-phase>
+  <div class="running cap"><b>5</b><span>The Attribution · <span class="dlr"></span></span><span>Copy desk</span></div>
+  <div class="kicker">File your copy · about 7 minutes · cards 1–2 solo, card 3 in pairs if time</div>
+  <h2 class="reveal">Choose your verb. Own it.</h2>
+  <p class="deck reveal">Write <b>one sentence</b> per card, attributing the claim with a verb that carries your stance. Tap a verb to drop it into your copy. Your partner is the judge.</p>
+  <div class="desk" id="writes"></div>
+</section>
+
+<!-- 05 CORRECTIONS -->
+<section class="spread" id="s5" data-phase>
+  <div class="running cap"><b>6</b><span>The Attribution · <span class="dlr"></span></span><span>Corrections</span></div>
+  <div class="kicker">Lock in · about 2 minutes</div>
+  <h2 class="reveal">Corrections and clarifications</h2>
+  <div class="corr reveal">
+    <h3>The Attribution regrets the following</h3>
+    <div class="cols">
+      <div class="c"><div class="rn">1</div><h4>Verbs carry opinion</h4><p>Even “neutral” is a choice. Pick the verb that matches what you actually think of the source.</p></div>
+      <div class="c"><div class="rn">2</div><h4>Hold your tense</h4><p>Present for what a text says; past only for dated, finished acts. Then check the structure after the verb.</p></div>
+      <div class="c"><div class="rn">3</div><h4>“Says” isn’t banned</h4><p>It’s just doing no work. Use it when you want <i>no</i> signal, and know that you are doing so.</p></div>
+    </div>
+  </div>
+  <div class="letters reveal">
+    <div class="rn">Letters to the editor · exit line</div>
+    <p>Write one sentence about anything you have read this week, using a verb that shows your stance. Show it on your way out.</p>
+    <p class="cap" style="font-size:12px">Want more? <a href="https://www.grammar-monster.com/lists/list_of_reporting_verbs_in_academic_writing.htm" target="_blank" rel="noopener">The full list of ~200 reporting verbs (Grammar Monster)</a> comes as one flat alphabet. Sort ten of them yourself.</p>
+  </div>
+</section>
+
+<!-- TEACHER (show with #teacher) -->
+<section class="teacher" id="teacher">
+  <div class="cap">Staff notice · visible only at #teacher</div>
+  <h3>Run of play (20′)</h3>
+  <ul>
+    <li><b>0–2 Hook.</b> Project the front page, tap the three papers. Pairs take 90 seconds on the three questions. Land the point: the opinion lives in the verb.</li>
+    <li><b>2–8 Sort.</b> Pairs on one iPad. No scoring: press “Show one possible sorting” at about 5′, then use the dashed/dotted outlines to provoke disagreement and ask pairs to defend one verb aloud.</li>
+    <li><b>8–11 Stylebook.</b> Skim the four rules (60 s), then the three proof-check items solo. The structures drill is optional extension or homework.</li>
+    <li><b>11–18 Copy desk.</b> Cards 1 and 2 solo. Card 3 is a paraphrase task: no more than three words in a row from the source unless quoted. The page flags longer lifts. Partners then guess the stance from the verb alone.</li>
+    <li><b>18–20 Corrections.</b> Read the three corrections, exit line at the door.</li>
+  </ul>
+  <h3>Suggested sorting (not an answer key)</h3>
+  <ul>
+    <li><b>Neutral:</b> states, notes, reports, explains · <b>Assertive:</b> argues, insists, maintains, asserts · <b>Tentative:</b> suggests, hypothesises, proposes, speculates · <b>Distancing:</b> claims, alleges, purports.</li>
+    <li>Borderline by design: maintains, claims, reports, asserts.</li>
+    <li><b>Proof-check items:</b> “claims” (not “claimed”) · “found” · “According to Smith, the policy has failed.” <b>Structures drill:</b> discusses · urges · warns · informs.</li>
+  </ul>
+  <h3>Your own extracts</h3>
+  <ul><li>Card 3 (paraphrase) can be pointed at any text without editing the file: add <code>?source=...&amp;claim=...</code> to the URL (URL-encode spaces as %20), e.g. a line from this term’s speech or article.</li></ul>
+  <h3>Stretch / support</h3>
+  <ul>
+    <li><b>Stretch:</b> same claim, three attributions ranked from most to least distance. Or rewrite a newspaper paragraph, swapping every attribution verb.</li>
+    <li><b>Support:</b> keep only the verb + that rule and skip the tense box.</li>
+  </ul>
+  <p class="cap">The stance reader is a rough keyword check; overrule it where a student’s phrasing is sound. Sources on all three cards are invented for practice. “The Attribution” is an invented title.</p>
+</section>
+
+<footer class="foot cap"><span>The Attribution · Year 12 edition</span><span>Set in Bodoni and Iowan Old Style · Printed in Prague</span><span>Not responsible for loyalties.</span></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+if(location.hash==="#teacher")document.body.classList.add("t");
+window.addEventListener("hashchange",()=>{if(location.hash==="#teacher")document.body.classList.add("t")});
+try{
+  const d=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#dl").textContent=d+" · Prague";
+  $$(".dlr").forEach(e=>e.textContent=d);
+}catch(e){}
+
+/* ---------- clock ---------- */
+let left=1200,tm=null;
+const clock=$("#clock"),go=$("#go");
+function paint(){const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;clock.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");clock.classList.toggle("late",left<=0);if(left<=0)clock.textContent="TIME"}
+go.addEventListener("click",()=>{
+  if(tm){clearInterval(tm);tm=null;go.textContent="Resume";return}
+  if(left<=0)left=1200;
+  go.textContent="Pause";
+  tm=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tm);tm=null;go.textContent="Start"}},1000);
+});
+$("#reset").addEventListener("click",()=>{clearInterval(tm);tm=null;left=1200;go.textContent="Start";paint()});
+
+/* ---------- themes: day / late edition / high contrast ---------- */
+const th=$("#theme"),hcb=$("#hc"),B=document.body;
+function setTheme(){const d=B.classList.contains("dark");th.textContent=d?"Day edition":"Late edition";th.setAttribute("aria-pressed",d);hcb.setAttribute("aria-pressed",B.classList.contains("hc"))}
+th.addEventListener("click",()=>{B.classList.remove("hc");B.classList.toggle("dark");setTheme()});
+hcb.addEventListener("click",()=>{const on=!B.classList.contains("hc");B.classList.toggle("hc",on);if(on)B.classList.remove("dark");setTheme()});
+
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$$(".pills a").forEach(a=>a.classList.toggle("on",a.dataset.p===en.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+  $$("[data-phase]").forEach(s=>io.observe(s));
+}
+
+/* ---------- easter egg ---------- */
+const sv=$("#sv"),cyc=["states","insists","claims","suggests","alleges","implies","admits"];let ci=0;
+$("#stamp").addEventListener("click",()=>{ci=(ci+1)%cyc.length;sv.textContent=cyc[ci]});
+
+/* ---------- hook: three papers ---------- */
+$$(".paper").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")));
+
+/* ---------- sort (no scoring: one possible sorting, then argue) ---------- */
+const VERBS=[["states","neutral"],["notes","neutral"],["reports","neutral"],["explains","neutral"],
+ ["argues","assertive"],["insists","assertive"],["maintains","assertive"],["asserts","assertive"],
+ ["suggests","tentative"],["hypothesises","tentative"],["proposes","tentative"],["speculates","tentative"],
+ ["claims","distancing"],["alleges","distancing"],["purports","distancing"]];
+const DEBATABLE=new Set(["maintains","claims","reports","asserts"]);
+const pool=$("#pool"),result=$("#result"),debrief=$("#debrief");
+let sel=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  pool.innerHTML="";$$(".drop").forEach(d=>d.innerHTML="");sel=null;result.textContent="";debrief.classList.remove("show");
+  shuffle(VERBS).forEach(([v,z])=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=v;c.dataset.z=z;c.dataset.v=v;pool.appendChild(c)});
+  arm();
+}
+function arm(){$$(".zone").forEach(z=>z.classList.toggle("armed",!!sel))}
+function clean(c){c.classList.remove("diff","deb");const h=$(".hint",c);if(h)h.remove()}
+document.addEventListener("click",e=>{
+  const chip=e.target.closest(".chip[data-z]");
+  if(chip){
+    const dropOf=chip.closest(".drop");
+    if(sel&&sel!==chip&&dropOf){clean(sel);sel.classList.remove("sel");dropOf.appendChild(sel);sel=null;arm();return}
+    if(sel===chip){chip.classList.remove("sel");sel=null}
+    else{if(sel)sel.classList.remove("sel");sel=chip;chip.classList.add("sel")}
+    arm();return;
+  }
+  if(!sel)return;
+  const zone=e.target.closest(".zone"),inPool=e.target.closest("#pool");
+  if(zone||inPool){
+    clean(sel);sel.classList.remove("sel");
+    (zone?$(".drop",zone):pool).appendChild(sel);sel=null;arm();
+  }
+});
+$("#reveal").addEventListener("click",()=>{
+  let same=0,placed=0;
+  $$(".chip[data-z]").forEach(c=>{
+    clean(c);const d=c.closest(".drop");if(!d)return;placed++;
+    if(d.dataset.zone===c.dataset.z){same++;if(DEBATABLE.has(c.dataset.v))c.classList.add("deb")}
+    else{c.classList.add("diff");const h=document.createElement("span");h.className="hint";h.textContent="I’d say: "+c.dataset.z;c.appendChild(h)}
+  });
+  const waiting=VERBS.length-placed;
+  result.textContent=waiting?(waiting+(waiting===1?" verb":" verbs")+" still in the pool"):(same+" of "+VERBS.length+" match this sorting. Look at the others.");
+  if(!waiting)debrief.classList.add("show");
+});
+$("#shuffle").addEventListener("click",build);
+build();
+
+/* ---------- quizzes ---------- */
+function buildQuiz(box,QS){
+  QS.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="qq reveal";
+    const stem=q.s?q.s.replace("___",'<span class="blank">&nbsp;&nbsp;&nbsp;</span>'):"";
+    d.innerHTML='<div class="rn">Item '+(i+1)+' of '+QS.length+'</div>'+(stem?'<p class="st">'+stem+'</p>':'')+'<div class="opts" style="margin-top:10px"></div><p class="fb" aria-live="polite"></p>';
+    const ob=$(".opts",d),fb=$(".fb",d),blank=$(".blank",d);
+    q.o.forEach((t,j)=>{
+      const b=document.createElement("button");b.type="button";b.className="opt"+(q.long?" long":"");b.textContent=t;
+      b.addEventListener("click",()=>{
+        if($(".opt.right",ob))return;
+        if(j===q.a){b.classList.add("right");if(blank)blank.textContent=t;fb.innerHTML="<b>✓</b> "+q.e}
+        else{b.classList.add("wrong");fb.textContent="Not that one. Try another."}
+      });
+      ob.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+buildQuiz($("#quiz"),[
+ {long:true,o:["The writer argues that the empire was profitable, then claimed that it was benevolent.","The writer argues that the empire was profitable, then claims that it was benevolent."],a:1,e:"One paragraph, one tense for what the text says: argues … claims."},
+ {s:"In 2019, Hall ___ that sea levels were rising faster than predicted.",o:["found","finds","both are fine"],a:0,e:"A dated, finished study takes the past. The present is for what a text says now."},
+ {long:true,o:["According to Smith claims, the policy has failed.","According to Smith, claims the policy has failed.","According to Smith, the policy has failed."],a:2,e:"“According to” already attributes the claim. Never stack a reporting verb on top of it."}
+]);
+buildQuiz($("#quiz2"),[
+ {s:"The author ___ the role of the press.",o:["discusses about","discusses","discusses on"],a:1,e:"Discuss takes its object directly. The German “diskutieren über” is the trap here."},
+ {s:"The report ___ governments to cut emissions.",o:["suggests","urges","argues"],a:1,e:"urge + person + to-infinitive. Suggest and argue can’t take a person + to."},
+ {s:"Chen ___ readers that the data is unreliable.",o:["suggests","states","warns"],a:2,e:"warn + person + that-clause. You can’t “suggest readers that”; it is “suggests that…”."},
+ {s:"The museum ___ visitors that the artefact was looted.",o:["says","explains","informs"],a:2,e:"inform + person + that. Explain needs “to” (explains to visitors that…); say can’t take a person directly."}
+]);
+
+/* ---------- stance reader ---------- */
+const STANCE={
+  neutral:{label:"neutral",gloss:"you pass it on without comment"},
+  assertive:{label:"assertive",gloss:"the source is pushing hard"},
+  tentative:{label:"tentative",gloss:"the source isn’t certain"},
+  distancing:{label:"distancing",gloss:"you are keeping your distance from the claim"},
+  concession:{label:"concession",gloss:"the source is giving ground"}
+};
+const LEX={
+  neutral:["state","note","report","explain","describe","observe","mention","outline","record","point out|points out,pointed out"],
+  assertive:["argue","insist","maintain","assert","contend","stress","emphasise","emphasize","declare","warn","urge"],
+  tentative:["suggest","imply","propose","speculate","hypothesise","hypothesize","hint","indicate"],
+  distancing:["claim","allege","purport","profess"],
+  concession:["admit|admits,admitted","concede","acknowledge"]
+};
+function forms(b){
+  const o=[b+"s"];
+  if(b.endsWith("e")){o.push(b+"d",b.slice(0,-1)+"ing")}
+  else if(/[^aeiou]y$/.test(b)){o[0]=b.slice(0,-1)+"ies";o.push(b.slice(0,-1)+"ied",b+"ing")}
+  else{o.push(b+"ed",b+"ing")}
+  return o;
+}
+const RX=[];
+Object.entries(LEX).forEach(([st,list])=>list.forEach(item=>{
+  const [base,extra]=item.split("|");
+  const inf=(extra?extra.split(","):forms(base)).map(x=>x.replace(/ /g,"\\s+"));
+  RX.push({st,rx:new RegExp("\\b(?:"+inf.join("|")+")\\b|\\b"+base.replace(/ /g,"\\s+")+"\\s+that\\b","gi")});
+}));
+/* a word right after these is a noun use ("the claims", "his reports"), not a verb */
+const NOUNISH=new Set(["the","a","an","his","her","their","its","our","my","your","these","those","this","that","many","some","several","of","in","with","no","any","all","two","three","few"]);
+function validAt(t,idx){
+  const m=t.slice(0,idx).match(/([A-Za-z]+(?:['’]s)?)\s*$/);
+  if(!m)return true;
+  const w=m[1].toLowerCase();
+  return !(/['’]s$/.test(w)||NOUNISH.has(w));
+}
+function detect(t){
+  let best=null;
+  RX.forEach(r=>{
+    r.rx.lastIndex=0;let m;
+    while((m=r.rx.exec(t))){
+      if(validAt(t,m.index)){if(!best||m.index<best.i)best={i:m.index,w:m[0].replace(/\s+that$/i,""),st:r.st};break}
+      if(m.index===r.rx.lastIndex)r.rx.lastIndex++;
+    }
+  });
+  return best;
+}
+const BANK=[
+ ["neutral",["states","notes","reports","explains","describes"]],
+ ["assertive",["argues","insists","maintains","asserts","stresses"]],
+ ["tentative",["suggests","hypothesises","proposes","speculates","hints"]],
+ ["distancing",["claims","alleges","purports to"]],
+ ["concession",["admits","concedes"]]];
+const PROMPTS=[
+ {n:"Card 1",brief:"You doubt it.",target:"distancing",src:"A colonial-era official’s report (invented for practice)",claim:"The railways were built for the benefit of the Indian people.",ph:"The official …",tip:"Try the distancing row."},
+ {n:"Card 2",brief:"The evidence is early. Be careful.",target:"tentative",src:"A university research team (invented for practice)",claim:"Coastal flooding in South-East Asia will worsen sharply by 2100.",ph:"The research team …",tip:"Try the tentative row."},
+ {n:"Card 3 · paraphrase",brief:"Report it in your own words. Choose your stance.",target:null,para:true,src:"A think-tank briefing (invented for practice)",claim:"Sanctions have not so much changed the regime’s behaviour as taught it to trade in the shadows, at considerable cost to ordinary citizens.",ph:"The briefing …",tip:"No more than three words in a row from the source, unless you use quotation marks."}];
+/* card 3 can be pointed at any extract: ?source=...&claim=... */
+const qp=new URLSearchParams(location.search);
+if(qp.get("claim"))PROMPTS[2].claim=qp.get("claim");
+if(qp.get("source"))PROMPTS[2].src=qp.get("source");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const writes=$("#writes");
+PROMPTS.forEach((p,i)=>{
+  const d=document.createElement("div");d.className="story reveal"+(i===2?" full":"");
+  d.innerHTML=
+   '<div class="brief-t"><span class="t">'+p.n+'</span><span class="b">'+p.brief+'</span></div>'+
+   '<div class="cap" style="color:var(--mute)">Source: '+esc(p.src)+'</div>'+
+   '<div class="claim">“'+esc(p.claim)+'”</div>'+
+   '<textarea rows="3" placeholder="'+p.ph+'" aria-label="Your sentence for '+p.n+'" autocapitalize="sentences" spellcheck="true"></textarea>'+
+   '<div class="bank"></div>'+
+   '<div class="bar-row" style="margin-top:8px"><button class="btn go" type="button">Read my stance</button><span class="cap" style="color:var(--mute)">'+p.tip+'</span></div>'+
+   '<p class="out" aria-live="polite"></p>';
+  const ta=$("textarea",d),bank=$(".bank",d),out=$(".out",d);
+  BANK.forEach(([st,vs])=>{
+    const row=document.createElement("div");row.className="row";
+    row.innerHTML='<span class="lab">'+st+'</span>';
+    vs.forEach(v=>{
+      const c=document.createElement("button");c.type="button";c.className="chip s-"+st;c.textContent=v;
+      c.addEventListener("click",()=>{
+        const s=ta.selectionStart,e=ta.selectionEnd,pre=ta.value.slice(0,s),sp=(pre&&!/\s$/.test(pre))?" ":"";
+        ta.setRangeText(sp+v+" ",s,e,"end");ta.focus();
+      });
+      row.appendChild(c);
+    });
+    bank.appendChild(row);
+  });
+  $(".btn",d).addEventListener("click",()=>{
+    const t=ta.value.trim();
+    if(!t){out.textContent="Write your sentence first.";return}
+    const r=detect(t);
+    if(!r){out.textContent="I can’t spot a reporting verb. Try one from the bank above.";return}
+    const S=STANCE[r.st];
+    let copied="";
+    if(p.para){
+      const W=x=>x.replace(/[“”"]/g," \u0001 ").toLowerCase().replace(/[^a-z0-9’'\u0001 -]/g," ").split(/\s+/).filter(Boolean);
+      const a=W(t),src=W(p.claim).filter(x=>x!=="\u0001");
+      let run=[],best=[],inq=false;
+      a.forEach(w=>{if(w==="\u0001"){inq=!inq;run=[];return}
+        if(inq){run=[];return}
+        const k=src.indexOf(w);
+        const nxt=run.length&&src.some((x,i)=>x===w&&src[i-1]===run[run.length-1]);
+        if(k>=0&&(run.length===0||nxt)){run.push(w);if(run.length>best.length)best=run.slice()}
+        else{run=(k>=0)?[w]:[]}});
+      if(best.length>=4)copied=best.join(" ");
+    }
+    let msg='<b>'+esc(r.w)+'</b> reads as <b>'+S.label+'</b>: '+S.gloss+'. ';
+    if(copied)msg+=" <b>Careful:</b> “"+esc(copied)+"” is lifted straight from the source. Reword it, or put it in quotation marks.";
+    else if(p.para)msg+=" Your wording is your own. Swap iPads: your partner reads only the verb and guesses the stance.";
+    else if(!p.target)msg+="Is that the stance you meant? Now test it on your partner.";
+    else if(p.target===r.st)msg+="That is the stance the brief asked for. The verb does the work, so you never need to say “obviously false” or “we can’t be sure”.";
+    else msg+="The brief asked for <b>"+p.target+"</b>. Swap in a verb from that row of the bank and compare.";
+    out.innerHTML=msg;
+  });
+  writes.appendChild(d);
+});
+})();
+</script>
+</body>
+</html>
